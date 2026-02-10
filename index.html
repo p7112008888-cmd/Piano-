@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Piano ảo</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 30px;
+      background: #f5f5f5;
+    }
+
+    h2 { margin-bottom: 8px; }
+    p { margin-top: 0; color: #444; }
+
+    .piano {
+      position: relative;
+      width: 560px;
+      margin: 30px auto;
+      height: 260px;
+      user-select: none;
+    }
+
+    /* Phím trắng */
+    .white-keys {
+      display: flex;
+      height: 260px;
+    }
+
+    .white {
+      width: 80px;
+      height: 260px;
+      background: white;
+      border: 2px solid #111;
+      border-radius: 0 0 12px 12px;
+      cursor: pointer;
+      font-size: 16px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding-bottom: 10px;
+    }
+
+    .white:active {
+      background: #ddd;
+    }
+
+    /* Phím đen */
+    .black {
+      position: absolute;
+      width: 50px;
+      height: 160px;
+      background: #111;
+      border: 2px solid #000;
+      border-radius: 0 0 10px 10px;
+      cursor: pointer;
+      top: 0;
+      z-index: 10;
+      color: white;
+      font-size: 14px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding-bottom: 10px;
+    }
+
+    .black:active {
+      background: #333;
+    }
+
+    /* Vị trí phím đen */
+    /* C# D# (không có giữa E-F) F# G# A# (không có giữa B-C) */
+    .cs { left: 55px; }
+    .ds { left: 135px; }
+    .fs { left: 295px; }
+    .gs { left: 375px; }
+    .as { left: 455px; }
+
+    .note {
+      margin-top: 15px;
+      font-size: 18px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h2>Piano ảo (Full)</h2>
+  <p>Bấm phím trắng/đen để phát nốt 🎵</p>
+
+  <div class="piano">
+
+    <!-- Phím đen -->
+    <div class="black cs" onclick="playNote('C#4')">C#</div>
+    <div class="black ds" onclick="playNote('D#4')">D#</div>
+    <div class="black fs" onclick="playNote('F#4')">F#</div>
+    <div class="black gs" onclick="playNote('G#4')">G#</div>
+    <div class="black as" onclick="playNote('A#4')">A#</div>
+
+    <!-- Phím trắng -->
+    <div class="white-keys">
+      <div class="white" onclick="playNote('C4')">C</div>
+      <div class="white" onclick="playNote('D4')">D</div>
+      <div class="white" onclick="playNote('E4')">E</div>
+      <div class="white" onclick="playNote('F4')">F</div>
+      <div class="white" onclick="playNote('G4')">G</div>
+      <div class="white" onclick="playNote('A4')">A</div>
+      <div class="white" onclick="playNote('B4')">B</div>
+    </div>
+
+  </div>
+
+  <div class="note" id="note">Nốt: (chưa bấm)</div>
+
+  <script src="https://unpkg.com/tone"></script>
+
+  <script>
+    const synth = new Tone.Synth().toDestination();
+
+    function playNote(note) {
+      Tone.start();
+      synth.triggerAttackRelease(note, "8n");
